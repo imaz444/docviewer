@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocViewer: read and edit Markdown on Windows</title>
+<meta name="description" content="A free Markdown reader and editor for Windows, with diagrams, tables, formulas, PDF and Word files. No AI, no account.">
+<meta property="og:title" content="DocViewer"><meta property="og:description" content="A free Markdown reader and editor for Windows, with diagrams, tables, formulas, PDF and Word files. No AI, no account.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<div class="in">
+<header>
+  <nav aria-label="Page"><span class="brand"><img src="icon.png" alt="" width="30" height="30">DocViewer</span><a href="#what">What it does</a><a href="#install">Install</a><a href="https://imaz444.github.io/docviewer-ai/">DocViewer AI</a></nav>
+  <h1>Markdown, shown the way you meant it</h1>
+  <p class="lead">Open a folder and read it like a book: diagrams drawn, tables lined up, formulas set. No AI and no account.</p>
+  <div class="get">
+    <a class="btn go" data-file="setup" href="https://github.com/imaz444/docviewer/releases/latest">Download for Windows</a>
+    <a class="btn" data-file="portable" href="https://github.com/imaz444/docviewer/releases/latest">Portable version</a>
+    <a class="btn" data-file="web" href="https://github.com/imaz444/docviewer/releases/latest">Web version</a>
+  </div>
+  <p class="ver" id="ver">Newest version, from GitHub</p>
+  <img class="shot" src="split.webp" width="1280" height="594" alt="Markdown source on the left and the finished flowchart on the right">
+</header>
+<main>
+<section id="what"><h2>What it does</h2>
+<table><tbody><tr><th scope="row">Diagrams</th><td>Mermaid flowcharts, sequence, Gantt, class and other diagrams, with zoom</td></tr><tr><th scope="row">Tables, code and formulas</th><td>Column widths you can change, coloured code, and LaTeX formulas</td></tr><tr><th scope="row">PDF, Word and spreadsheets</th><td>They open in tabs beside your Markdown. PDF and Word files can be converted to Markdown</td></tr><tr><th scope="row">Write and preview</th><td>Read, edit, or see both side by side</td></tr><tr><th scope="row">Find anything</th><td>One search over all open folders, including the text in PDF and Word files</td></tr><tr><th scope="row">Notes and history</th><td>Sticky notes, and earlier versions of a document to compare and restore</td></tr><tr><th scope="row">Your files</th><td>They stay on your PC. A document that links to pictures on the internet loads them from there</td></tr></tbody></table>
+<img class="shot" src="table.webp" width="1016" height="529" alt="A comparison table and a checklist, as DocViewer shows them" loading="lazy">
+</section>
+
+<section id="install"><h2>Install</h2>
+<ol><li>Download the Windows setup file and open it.</li>
+<li>Windows may say “Windows protected your PC”, because DocViewer is not signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>On the last page, choose whether to add it to “Open with” and the right-click menu.</li></ol>
+<p><b>Portable:</b> unzip it and open <code>DocViewer.exe</code>. <b>Web version:</b> put the unzipped folder on any static web host. It can't watch files on disk or register with Windows.</p>
+<p>It needs 64-bit Windows 10 or 11. It has been tested on Windows 11.</p>
+</section>
+<section><h2>Which one do I want?</h2>
+<p>This one has no AI in it. If you want to ask questions about your documents, get <a href="https://imaz444.github.io/docviewer-ai/">DocViewer AI</a>.</p>
+<blockquote><p>Both can be installed on the same PC. Each keeps its own settings.</p></blockquote>
+</section>
+</main>
+<footer><p>Free to use, not open source: <a href="LICENSE.txt">licence</a>. Something wrong? <a href="https://github.com/imaz444/docviewer/issues">Open an issue</a>. The font is JetBrains Mono, under its <a href="font-LICENSE.txt">own licence</a>.</p></footer>
+</div>
+<script>
+// Points the buttons at the newest files. Without an answer they open the release page instead.
+fetch('https://api.github.com/repos/imaz444/docviewer/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(r => {
+  const home = 'https://github.com/imaz444/docviewer/releases/download/';
+  for (const a of document.querySelectorAll('[data-file]')) {
+    const f = r.assets.find(x => x.name.includes('-' + a.dataset.file + '.'));
+    if (f && f.browser_download_url.startsWith(home)) a.href = f.browser_download_url;
+  }
+  document.getElementById('ver').textContent = 'Version ' + r.tag_name.replace(/^v/, '') + ', ' + new Date(r.published_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+}).catch(() => {});
+</script>
+</body>
+</html>
