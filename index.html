@@ -12,7 +12,7 @@
 <body class="">
 <div class="in">
 <header>
-  <nav aria-label="Page"><span class="brand"><img src="icon.png" alt="" width="30" height="30">DocViewer</span><a href="#what">What it does</a><a href="#install">Install</a><a href="https://imaz444.github.io/docviewer-ai/">DocViewer AI</a></nav>
+  <nav aria-label="Page"><span class="brand"><img src="icon.png" alt="" width="30" height="30">DocViewer</span><a href="#video">Video</a><a href="#what">What it does</a><a href="#install">Install</a><a href="https://imaz444.github.io/docviewer-ai/">DocViewer AI</a></nav>
   <h1>Markdown, shown the way you meant it</h1>
   <p class="lead">Open a folder and read it like a book: diagrams drawn, tables lined up, formulas set. No AI and no account.</p>
   <div class="get">
@@ -24,6 +24,12 @@
   <img class="shot" src="split.webp" width="1280" height="594" alt="Markdown source on the left and the finished flowchart on the right">
 </header>
 <main>
+<section id="video"><h2>See it work</h2>
+<p>The main features in about a minute and a half. There is no sound.</p>
+<video id="film" controls muted playsinline preload="none" width="1920" height="1080" poster="features.webp" src="features.mp4" aria-label="DocViewer features, shown one after another with captions. No sound."></video>
+<div class="jump" role="group" aria-label="Jump to a feature"><button type="button" data-at="2.8">Open a folder</button><button type="button" data-at="10.0">Reading page</button><button type="button" data-at="20.1">Diagrams</button><button type="button" data-at="26.1">Write live</button><button type="button" data-at="35.7">Edit on the page</button><button type="button" data-at="46.6">Scroll together</button><button type="button" data-at="51.0">PDF, Word, Excel</button><button type="button" data-at="60.3">Convert to Markdown</button><button type="button" data-at="65.5">Search</button><button type="button" data-at="70.6">History</button><button type="button" data-at="77.9">Sticky notes</button><button type="button" data-at="84.6">Folder colors</button></div>
+<p class="ver">Recorded in version 9.2.6 with made-up documents.</p>
+</section>
 <section id="what"><h2>What it does</h2>
 <table><tbody><tr><th scope="row">Diagrams</th><td>Mermaid flowcharts, sequence, Gantt, class and other diagrams, with zoom</td></tr><tr><th scope="row">Tables, code and formulas</th><td>Column widths you can change, coloured code, and LaTeX formulas</td></tr><tr><th scope="row">PDF, Word and spreadsheets</th><td>They open in tabs beside your Markdown. PDF and Word files can be converted to Markdown</td></tr><tr><th scope="row">Write and preview</th><td>Read, edit, or see both side by side</td></tr><tr><th scope="row">Find anything</th><td>One search over all open folders, including the text in PDF and Word files</td></tr><tr><th scope="row">Notes and history</th><td>Sticky notes, and earlier versions of a document to compare and restore</td></tr><tr><th scope="row">Your files</th><td>They stay on your PC. A document that links to pictures on the internet loads them from there</td></tr></tbody></table>
 <img class="shot" src="table.webp" width="1016" height="529" alt="A comparison table and a checklist, as DocViewer shows them" loading="lazy">
@@ -44,6 +50,13 @@
 <footer><p>Free to use, not open source: <a href="LICENSE.txt">licence</a>. Something wrong? <a href="https://github.com/imaz444/docviewer/issues">Open an issue</a>. The font is JetBrains Mono, under its <a href="font-LICENSE.txt">own licence</a>.</p></footer>
 </div>
 <script>
+// The feature buttons start the video at that feature.
+for (const b of document.querySelectorAll('[data-at]')) b.onclick = () => {
+  const v = document.getElementById('film'), go = () => { v.currentTime = +b.dataset.at; };
+  if (v.readyState) go(); else v.addEventListener('loadedmetadata', go, {once: true});
+  v.play().catch(() => {});
+  v.scrollIntoView({block: 'nearest'});
+};
 // Points the buttons at the newest files. Without an answer they open the release page instead.
 fetch('https://api.github.com/repos/imaz444/docviewer/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(r => {
   const home = 'https://github.com/imaz444/docviewer/releases/download/';
